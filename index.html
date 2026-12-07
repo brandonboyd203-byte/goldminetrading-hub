@@ -844,7 +844,19 @@
 .gm-strategy-link:hover{background:rgba(255,255,255,.06)}.gm-strategy-link:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .gm-strategy-notes{margin-top:20px;max-width:800px}.gm-strategy-notes p+p{margin-top:9px}
 @media(max-width:700px){.gm-strategy-grid{grid-template-columns:1fr}}
-</style></head>
+</style><style>
+.gm-mobile-app{display:none}
+#pricing .price-cta.gm-plan-unavailable:disabled{display:block;width:100%;color:#9ba8a2;background:#232a28;border:1px solid #3b4742;border-radius:8px;cursor:not-allowed;box-shadow:none;transform:none;opacity:.7;min-height:44px;font-family:inherit}
+@media(max-width:960px){
+ nav{gap:10px;padding-inline:clamp(12px,3.6vw,20px)}
+ nav .nav-logo{min-width:0;gap:7px}
+ nav .nav-logo img{width:clamp(72px,23vw,112px)!important}
+ nav .nav-wordmark{font-size:clamp(10px,3.5vw,14px);letter-spacing:.07em}
+ nav .nav-sub{display:none}
+ nav .gm-mobile-app{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;min-height:44px;padding-inline:clamp(10px,3vw,18px);white-space:nowrap;text-decoration:none}
+}
+</style>
+</head>
 <body>
 
   <!-- ── TICKER BANNER ── -->
@@ -872,6 +884,7 @@
       <li><a href="#waitlist">Waitlist</a></li>
       <li><a href="https://www.goldminetrading.store" target="_blank" class="nav-cta">Open App →</a></li>
     </ul>
+    <a href="https://www.goldminetrading.store/" class="nav-cta gm-mobile-app">Open App <span aria-hidden="true">→</span></a>
   </nav>
   <div id="below-nav-banners" style="padding-top: calc(100px + env(safe-area-inset-top));">
   <div id="launch-banner" style="
@@ -1055,22 +1068,28 @@
 </div>
 
       <div class="price-card free" data-plan="pro">
-        <div class="price-plan free">Pro</div>
-        <div class="price-period">Coming soon</div>
-        <ul class="price-feats f"><li>More chart, scanner and journal tools.</li></ul>
-      </div>
+ <div class="price-plan free">Pro</div>
+ <div class="price-amount free">$59</div>
+ <div class="price-period">per month · US$599/year</div>
+ <ul class="price-feats f"><li>1 eligible MetaTrader trading account</li><li>Signals included</li><li>Chart, Scanner, and Trading Journal + Stats</li></ul>
+ <button type="button" class="price-cta free gm-plan-unavailable" aria-label="Pro coming soon" disabled>Coming soon</button>
+</div>
 
       <div class="price-card pro" data-plan="elite">
-        <div class="price-plan pro">Elite</div>
-        <div class="price-period">Coming soon</div>
-        <ul class="price-feats f"><li>Additional account connections and Copier access for eligible strategies.</li></ul>
-      </div>
+ <div class="price-plan pro">Elite</div>
+ <div class="price-amount pro">$119</div>
+ <div class="price-period">per month · US$1,199/year</div>
+ <ul class="price-feats p"><li>3 eligible MetaTrader trading accounts</li><li>Everything in Pro</li><li>Trade Copier access for eligible strategies</li></ul>
+ <button type="button" class="price-cta pro gm-plan-unavailable" aria-label="Elite coming soon" disabled>Coming soon</button>
+</div>
 
       <div class="price-card founder" data-plan="founder">
-        <div class="price-plan founder">Founder</div>
-        <div class="price-period">Coming soon</div>
-        <ul class="price-feats f"><li>Expanded account limits and Copier access for eligible strategies.</li></ul>
-      </div>
+ <div class="price-plan founder">Founder</div>
+ <div class="price-amount founder">$249</div>
+ <div class="price-period">per month · US$2,499/year</div>
+ <ul class="price-feats e"><li>8 eligible MetaTrader trading accounts</li><li>Everything in Elite</li><li>Trade Copier access for eligible strategies</li></ul>
+ <button type="button" class="price-cta founder gm-plan-unavailable" aria-label="Founder coming soon" disabled>Coming soon</button>
+</div>
 
       </div>
 
