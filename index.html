@@ -5,6 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Goldmine Sync — Your MetaTrader Workspace</title>
   <meta name="description" content="Explore the Goldmine Sync Scanner, charts and Gold Miner Trade Copier. Account access is invite-only." />
+  <script>
+    (() => {
+      const hub = 'https://hub.goldminetrading.store';
+      const website = 'c06b0723-9f92-4538-a28d-48a2bed323a1';
+      const events = new Set(['hub_view_waitlist', 'hub_open_scanner', 'hub_open_app']);
+      window.goldmineHubAnalytics = (type, payload) => {
+        if (type !== 'event' || location.origin !== hub || location.pathname !== '/' ||
+            payload?.website !== website || payload.hostname !== 'hub.goldminetrading.store' ||
+            (payload.name !== undefined && !events.has(payload.name))) return false;
+        let referrer = '';
+        try {
+          const source = new URL(payload.referrer);
+          if (source.protocol === 'https:' || source.protocol === 'http:') referrer = source.origin;
+        } catch {}
+        const {screen, language} = payload;
+        return {website, hostname: 'hub.goldminetrading.store', url: hub + '/',
+          title: 'Goldmine Hub', referrer, screen, language, ...(payload.name ? {name: payload.name} : {})};
+      };
+      document.addEventListener('click', (event) => {
+        const name = event.target?.closest?.('a[data-hub-analytics]')?.dataset.hubAnalytics;
+        if (event.isTrusted && events.has(name) && window.umami?.track) void window.umami.track(name);
+      });
+    })();
+  </script>
+  <script defer src="https://cloud.umami.is/script.js"
+    data-website-id="c06b0723-9f92-4538-a28d-48a2bed323a1"
+    data-domains="hub.goldminetrading.store" data-exclude-search="true" data-exclude-hash="true"
+    data-do-not-track="true" data-before-send="goldmineHubAnalytics" referrerpolicy="no-referrer"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -900,7 +928,7 @@
   </div>
 <div class="gm-waitlist-banner" id="gm-waitlist-banner">
   <div class="gm-waitlist-copy"><span class="gm-waitlist-label">Goldmine Sync · Early access</span><span class="gm-waitlist-line">Get notified when a pilot place becomes available.</span></div>
-  <div class="gm-waitlist-summary"><span class="gm-waitlist-live" data-wl-live hidden><i aria-hidden="true"></i> Live</span><span data-wl-count>Checking availability…</span><a href="#waitlist" class="gm-waitlist-link">View waitlist <span aria-hidden="true">↓</span></a></div>
+  <div class="gm-waitlist-summary"><span class="gm-waitlist-live" data-wl-live hidden><i aria-hidden="true"></i> Live</span><span data-wl-count>Checking availability…</span><a href="#waitlist" class="gm-waitlist-link" data-hub-analytics="hub_view_waitlist">View waitlist <span aria-hidden="true">↓</span></a></div>
 </div>
 
 
@@ -1060,7 +1088,7 @@
 <li>Technical breakdown by pair</li>
 <li class="off">Broker connection and execution</li>
 </ul>
-      <a href="https://www.goldminetrading.store" target="_blank" class="price-cta pro">Use the Free Scanner →</a>
+      <a href="https://www.goldminetrading.store" target="_blank" class="price-cta pro" data-hub-analytics="hub_open_scanner">Use the Free Scanner →</a>
     </div>
     <div class="pricing-grid">
 <div class="price-card pro" data-plan="basic">
@@ -1068,7 +1096,7 @@
 <div class="price-amount pro">$29</div>
 <div class="price-period">per month · invite-only pilot</div>
 <ul class="price-feats p"><li>2 eligible MT5 accounts included</li></ul>
-<a href="#waitlist" class="price-cta pro">View waitlist →</a>
+<a href="#waitlist" class="price-cta pro" data-hub-analytics="hub_view_waitlist">View waitlist →</a>
 </div>
 
       <div class="price-card pro" data-plan="pro">
@@ -1130,14 +1158,14 @@ toggle.addEventListener('click',()=>{playing=!playing;apply();});reduce.addEvent
     <div class="footer-logo">Goldmine Trading</div>
     <div class="footer-tagline">Trading tools for MT5.</div>
     <div class="footer-links">
-      <a href="https://www.goldminetrading.store" target="_blank">Goldmine Sync App</a>
+      <a href="https://www.goldminetrading.store" target="_blank" data-hub-analytics="hub_open_app">Goldmine Sync App</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <a href="#coming">Coming Soon</a>
       <a href="mailto:support@goldminetrading.store">Support</a>
       <a href="https://hub.goldminetrading.store/terms.html">Terms &amp; Refund Policy</a>
     </div>
-    <div class="footer-copy">© 2026 Goldmine Trading. All rights reserved.</div>
+    <div class="footer-copy">© 2026 Goldmine Trading. All rights reserved. This page uses Umami for traffic and link-click counts.</div>
   </footer>
 
 
