@@ -69,7 +69,7 @@ export function createWaitlist({ api, render, fetcher = fetch, clock = Date.now,
       observe(count);
       if (method === 'POST') {
         message = res.status === 409 ? 'The waitlist is full. No place was added.' :
-          data.alreadyListed === true ? 'You’re already on the waitlist.' : 'You’re on the waitlist.';
+          data.alreadyListed === true ? 'You’re already on the waitlist.' : 'Request received. We’ll email you if your place is approved.';
         return res.ok;
       }
       return true;
