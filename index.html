@@ -35,7 +35,7 @@
     data-do-not-track="true" data-before-send="goldmineHubAnalytics" referrerpolicy="no-referrer"></script>
 
 <meta name="theme-color" content="#032e2c">
-<link rel="preload" as="image" href="assets/atlas-v2/home.webp">
+<link rel="preload" as="image" href="assets/mt5-tour/home.webp">
 <style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#022c2a;color:white;font:500 16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}a,button{color:inherit;text-decoration:none}button,summary{font:inherit;background:none;border:0;cursor:pointer;padding:0}a,button{touch-action:manipulation;transition:color .2s,background .2s,transform .2s}button:active,.link:active{transform:scale(.97)}:focus-visible{outline:3px solid #ecad39;outline-offset:4px}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.046em;text-wrap:balance;font-weight:760}p{text-wrap:pretty}.sr,.skip:not(:focus),.gm-waitlist-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip:focus{position:absolute;z-index:99;background:black}.container{width:min(1160px,88%);margin:auto;position:relative}
 #intro{overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 52% 67% at 83% 42%,#13617788,transparent),linear-gradient(117deg,#022c26 0%,#063b3e 51%,#091d3c 100%)}
@@ -91,6 +91,22 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 @media(max-width:940px){.split.price{grid-template-columns:1fr}}
 
 .return dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 8px;margin:14px 0}.return dt{font-size:13px}.return dd{margin:2px 0 0;font-size:21px;font-weight:700;color:#fff}.return b{color:#fff}.copier .tag{line-height:1.5}
+#stage .demo{margin:0;min-width:230px}
+#stage .demo [hidden]{display:none}
+#tip,#hint{font:inherit;font-weight:650;line-height:1.4;color:#f1fffa;padding:5px 0;display:block;margin:auto}
+#tip{color:#96f1d5;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#7cdabc88}
+#tip:hover{color:white}
+.screen[data-guide]::after{content:"";position:absolute;z-index:4;pointer-events:none;left:var(--tap-x);top:var(--tap-y);width:18px;height:18px;box-sizing:border-box;border:2px solid #6bd5ff;border-radius:50%;background:transparent;box-shadow:0 0 0 3px #0f82c855;transform:translate(-50%,-50%);animation:guide-ring 2s ease-in-out infinite}
+@keyframes guide-ring{50%{box-shadow:0 0 0 7px #127fca1c}}
+.screen[data-guide]{cursor:pointer}
+#stage .phone{transform:none}
+@media(min-width:1220px){
+  .picker{max-width:614px}
+  #tabs{display:grid;grid-template-columns:repeat(6,auto)}
+  #tabs button{padding:10px 6px}
+}
+#large .stage{--w:min(96vw,calc((100dvh - 136px)*.46))}
+@media(prefers-reduced-motion:reduce){.screen[data-guide]::after{animation:none}}
 </style>
 </head>
 <body>
@@ -106,38 +122,42 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 <div class="introcopy">
 <p class="eyebrow"><span></span> Goldmine Sync for MT5</p>
 <h1>Your gold trades,<br><em>in clear view.</em></h1>
-<p class="lead">Track gold on the chart, check upcoming news and replay each fill across your MT5 accounts.</p>
+<p class="lead">Switch between MT5 accounts, check your open trades and replay each fill on the gold chart.</p>
 <div class="ctas"><a class="link mint" href="https://www.goldminetrading.store/" data-hub-analytics="hub_open_scanner">Open free Scanner <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#waitlist" data-hub-analytics="hub_view_waitlist">Join the waitlist <span aria-hidden="true">↓</span></a></div>
 <p class="small">Free with sign-in. No card or broker required.</p>
 </div>
 <div class="picker" aria-label="Choose a screen">
-<div class="pickTitle"><span>Explore the app</span><span id="counter">01 / 16</span></div>
+<div class="pickTitle"><span>Explore the app</span><span id="counter">01 / 18</span></div>
 <div id="tabs"><button type="button" data-screen="0" aria-pressed="true" aria-controls="screen-stack">Home</button>
-<button type="button" data-screen="1" aria-pressed="false" aria-controls="screen-stack">Scanner</button>
-<button type="button" data-screen="2" aria-pressed="false" aria-controls="screen-stack">Copier</button>
-<button type="button" data-screen="3" aria-pressed="false" aria-controls="screen-stack">Chart</button>
-<button type="button" data-screen="4" aria-pressed="false" aria-controls="screen-stack">Journal</button>
-<button type="button" data-screen="5" aria-pressed="false" aria-controls="screen-stack">Entry</button>
-<button type="button" data-screen="6" aria-pressed="false" aria-controls="screen-stack">Replay</button>
-<button type="button" data-screen="7" aria-pressed="false" aria-controls="screen-stack">News</button>
-<button type="button" data-screen="8" aria-pressed="false" aria-controls="screen-stack">Trade Guard</button>
-<button type="button" data-screen="9" aria-pressed="false" aria-controls="screen-stack">Review rule</button>
-<button type="button" data-screen="10" aria-pressed="false" aria-controls="screen-stack">Layout</button>
-<button type="button" data-screen="11" aria-pressed="false" aria-controls="screen-stack">Settings</button>
-<button type="button" data-screen="12" aria-pressed="false" aria-controls="screen-stack">History</button>
-<button type="button" data-screen="13" aria-pressed="false" aria-controls="screen-stack">Positions</button>
-<button type="button" data-screen="14" aria-pressed="false" aria-controls="screen-stack">Stats</button>
-<button type="button" data-screen="15" aria-pressed="false" aria-controls="screen-stack">More</button></div>
+<button type="button" data-screen="1" aria-pressed="false" aria-controls="screen-stack">Switch account</button>
+<button type="button" data-screen="2" aria-pressed="false" aria-controls="screen-stack">London Demo</button>
+<button type="button" data-screen="3" aria-pressed="false" aria-controls="screen-stack">Scanner</button>
+<button type="button" data-screen="4" aria-pressed="false" aria-controls="screen-stack">Copier</button>
+<button type="button" data-screen="5" aria-pressed="false" aria-controls="screen-stack">Chart</button>
+<button type="button" data-screen="6" aria-pressed="false" aria-controls="screen-stack">Journal</button>
+<button type="button" data-screen="7" aria-pressed="false" aria-controls="screen-stack">Entry</button>
+<button type="button" data-screen="8" aria-pressed="false" aria-controls="screen-stack">Replay</button>
+<button type="button" data-screen="9" aria-pressed="false" aria-controls="screen-stack">News</button>
+<button type="button" data-screen="10" aria-pressed="false" aria-controls="screen-stack">Trade Guard</button>
+<button type="button" data-screen="11" aria-pressed="false" aria-controls="screen-stack">Review rule</button>
+<button type="button" data-screen="12" aria-pressed="false" aria-controls="screen-stack">Layout</button>
+<button type="button" data-screen="13" aria-pressed="false" aria-controls="screen-stack">Settings</button>
+<button type="button" data-screen="14" aria-pressed="false" aria-controls="screen-stack">History</button>
+<button type="button" data-screen="15" aria-pressed="false" aria-controls="screen-stack">Positions</button>
+<button type="button" data-screen="16" aria-pressed="false" aria-controls="screen-stack">Stats</button>
+<button type="button" data-screen="17" aria-pressed="false" aria-controls="screen-stack">More</button></div>
 </div>
 <div class="stage" id="stage">
 <div class="glow"></div>
 <div class="globe" aria-hidden="true"></div>
-<div class="tour-marker"><span>Interactive demo</span><span id="position">01 / 16</span></div>
+<div class="tour-marker"><span>Interactive demo</span><span id="position">01 / 18</span></div>
 <div class="device">
 <div class="phone">
 <i></i><i></i><i></i><i></i>
 <div class="glass">
-<div class="screen" id="screen-stack" tabindex="0" role="button" aria-label="App tour with sample data. Use the arrow keys to change screen. Press Enter to enlarge."><img data-key="home" class="page" fetchpriority="high" src="assets/atlas-v2/home.webp" aria-hidden="false" alt="Demo equity, open P&L and upcoming news on Home" draggable="false" width="780" height="1688">
+<div class="screen" id="screen-stack" tabindex="0" role="button" aria-label="App tour with sample data. Use the arrow keys to change screen. Press Enter to enlarge."><img data-key="home" class="page" fetchpriority="high" src="assets/mt5-tour/home.webp" aria-hidden="false" alt="Gold Demo has one open position. Tap Gold Demo at the top to switch accounts." draggable="false" width="780" height="1688">
+<img data-key="accounts" class="sheet" fetchpriority="auto" src="assets/mt5-tour/accounts.webp" aria-hidden="true" alt="Switch account. Gold Demo is selected. Choose London Demo in the second row." draggable="false" width="780" height="1688">
+<img data-key="switched" class="page" fetchpriority="auto" src="assets/mt5-tour/switched.webp" aria-hidden="true" alt="London Demo has no open positions. Tap its name to change back." draggable="false" width="780" height="1688">
 <img data-key="scan" class="page" fetchpriority="low" src="assets/atlas-v2/scan.webp" aria-hidden="true" alt="The market scanner ranks currency pairs and gold using sample signals" draggable="false" width="780" height="1688">
 <img data-key="copier" class="page" fetchpriority="low" src="assets/atlas-v2/copier.webp" aria-hidden="true" alt="Copier settings and plan eligibility on a sample account" draggable="false" width="780" height="1688">
 <img data-key="freechart" class="page" fetchpriority="low" src="assets/atlas-v2/freechart.webp" aria-hidden="true" alt="XAU/USD candlesticks and volume on a saved chart with trading disabled" draggable="false" width="780" height="1688">
@@ -147,10 +167,10 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 <img data-key="calendar" class="sheet" fetchpriority="low" src="assets/atlas-v2/calendar.webp" aria-hidden="true" alt="News and Calendar showing upcoming economic releases and impact" draggable="false" width="780" height="1688">
 <img data-key="guard" class="sheet" fetchpriority="low" src="assets/atlas-v2/guard.webp" aria-hidden="true" alt="Trade Guard settings with protection off on a test account" draggable="false" width="780" height="1688">
 <img data-key="ten" class="sheet" fetchpriority="low" src="assets/atlas-v2/ten.webp" aria-hidden="true" alt="Check the account and rule before enabling Trade Guard in a test environment" draggable="false" width="780" height="1688">
-<img data-key="layouts" class="sheet" fetchpriority="low" src="assets/atlas-v2/layouts.webp" aria-hidden="true" alt="Customise Home sheet with selectable cards" draggable="false" width="780" height="1688">
+<img data-key="layouts" class="sheet" fetchpriority="low" src="assets/mt5-tour/layouts.webp" aria-hidden="true" alt="Customise Home sheet with selectable cards" draggable="false" width="780" height="1688">
 <img data-key="settings" class="page" fetchpriority="low" src="assets/atlas-v2/settings.webp" aria-hidden="true" alt="Broker accounts and saved MT5 logins for the demo profile" draggable="false" width="780" height="1688">
-<img data-key="trade" class="page" fetchpriority="low" src="assets/atlas-v2/trade.webp" aria-hidden="true" alt="Trade history and daily totals with demo trades" draggable="false" width="780" height="1688">
-<img data-key="positions" class="page" fetchpriority="low" src="assets/atlas-v2/positions.webp" aria-hidden="true" alt="A demo position with its stop and target, management disabled" draggable="false" width="780" height="1688">
+<img data-key="trade" class="page" fetchpriority="low" src="assets/mt5-tour/trade.webp" aria-hidden="true" alt="Trade history and daily totals with demo trades" draggable="false" width="780" height="1688">
+<img data-key="positions" class="page" fetchpriority="low" src="assets/mt5-tour/positions.webp" aria-hidden="true" alt="A demo position with its stop and target, management disabled" draggable="false" width="780" height="1688">
 <img data-key="stats" class="page" fetchpriority="low" src="assets/atlas-v2/stats.webp" aria-hidden="true" alt="Demo account performance by period" draggable="false" width="780" height="1688">
 <img data-key="more" class="sheet" fetchpriority="low" src="assets/atlas-v2/more.webp" aria-hidden="true" alt="More tools including Trade Guard, News, History and Positions" draggable="false" width="780" height="1688"></div>
 </div>
@@ -164,7 +184,7 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 <button id="expand" aria-label="Enlarge app screen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
 </div>
 <span id="read" aria-live="polite" class="sr"></span>
-<p class="demo"><span>Swipe, try the tabs or tap to enlarge</span>Sample figures · Historical charts</p>
+<div class="demo"><button type="button" id="tip" aria-controls="screen-stack">Tap Gold Demo to switch accounts</button><span id="hint" hidden>Swipe or tap a tab to explore</span>Sample figures · Historical charts</div>
 </div>
 </div>
 </main>
@@ -244,16 +264,60 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
       timer=setTimeout(()=>show(index+1,false),5200);
     }
   }
+  const main=['home','scan','copier','freechart','journal','more'];
+  const tip=el('tip'),hint=el('hint');
+  let london=false,expanded=false;
+  function guide(){
+    const img=images[index], key=img.dataset.key;
+    const active=london?'London Demo':'Gold Demo',other=london?'Gold Demo':'London Demo';
+    const menu=key==='trade'||key==='positions';
+    const help=key==='accounts'?[.84,london?.849:.932,'Select '+other,london?'home':'switched']:
+      key==='home'||key==='switched'?[london?.42:.363,.072,'Tap '+active+' to switch accounts','accounts']:
+      menu?expanded?[.76,london?.277:.347,'Select '+other,'select']:[.8,.219,'Tap '+active+' to switch accounts','expand']:null;
+    if(menu||key==='accounts'){
+      const file=menu?key+(london?'-london':'')+(expanded?'-menu':''):london?'accounts2':'accounts';
+      const src='assets/mt5-tour/'+file+'.webp';
+      if(img.getAttribute('src')!==src)img.src=src;
+      img.alt=(menu?tabs[index].textContent:'Switch account')+'. '+active+' is selected. '+help[2]+'.';
+    }
+    tip.hidden=!help;
+    hint.hidden=!!help;
+    if(help){
+      const [x,y,label,action]=help;
+      stack.dataset.guide=key;
+      stack.style.setProperty('--tap-x',100*x+'%');
+      stack.style.setProperty('--tap-y',100*y+'%');
+      tip.textContent=label;
+      tip.onclick=()=>{
+        pulse(x,y);
+        if(menu){
+          paused=true; schedule();
+          if(action==='select')london=!london;
+          expanded=action==='expand';
+          guide();
+          el('read').textContent=img.alt;
+        }else show(images.findIndex(i=>i.dataset.key===action));
+      };
+    }else{delete stack.dataset.guide;tip.onclick=null}
+    stack.setAttribute('aria-label',img.alt+' Use arrow keys to change screen. Press Enter to enlarge.');
+  }
+
   function show(i, manual=true) {
     if(manual) paused=true;
     const old=index; index=(i+count)%count;
     stack.classList.toggle('backwards',i<old);
+    const key=images[index].dataset.key;
+    if(['home','journal','entry','replay','stats'].includes(key))london=false;
+    if(key==='switched')london=true;
+    expanded=false;
     if(!manual && old!==index){
-      if(old<4)pulse((index+.5)/6,.963);
-      if(old===4)pulse(.61,.408);
-      if(old===5)pulse(.85,.77);
-      if(old===8)pulse(.855,.25);
+      const prev=images[old].dataset.key;
+      if(['scan','copier','freechart','journal'].includes(key))pulse((main.indexOf(key)+.5)/6,.963);
+      if(prev==='journal')pulse(.61,.408);
+      if(prev==='entry')pulse(.85,.77);
+      if(prev==='guard')pulse(.855,.25);
     }
+    guide();
     images.forEach((img,n)=>{
       img.classList.toggle('out',n===old && old!==index);
       img.setAttribute('aria-hidden',n!==index);
@@ -327,24 +391,36 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
     }
   };
   // Map taps to real screens in the capture set. No form inputs or orders.
-  const main=['home','scan','copier','freechart','journal','more'];
+
   function destination(key,x,y) {
+    if(key==='accounts'){
+      if(y>=.806 && y<.89)return 'home';
+      if(y>=.89 && y<.985)return 'switched';
+      return london?'switched':'home';
+    }
+    if(key==='trade'||key==='positions'){
+      if(expanded){
+        if(y>=.242 && y<.385)london=y>=.312;
+        if(y<.935){expanded=false;guide();return '@';}
+      }else if(y>.18 && y<.252 && x<.85){expanded=true;guide();return '@';}
+    }
+    if(key==='switched')key='home';
     if(y>.935 && [...main,'guard','ten','calendar','settings','trade','positions','stats'].includes(key))
-      return key==='more'?'home':main[Math.min(5,Math.floor(x*6))];
+      return key==='more'||x<1/6?(london?'switched':'home'):main[Math.min(5,Math.floor(x*6))];
     if(key==='home'){
-      if(y>.36 && y<.419 && x>.67)return 'layouts';
-      if(y>=.419 && y<.514)return 'entry';
-      if(y>=.514 && y<.613)return 'journal';
-      if(y>=.613 && y<.706)return 'copier';
-      if(y>=.706 && y<.812)return 'calendar';
-      if(y<.12 && x<.54)return 'settings';
+      if(y>.035 && y<.112 && x<.55)return 'accounts';
+      if(y>.34 && y<.415 && x>.66)return 'layouts';
+      if(y>=.415 && y<(london?.507:.657))return 'positions';
+      if(y>=(london?.507:.657) && y<(london?.61:.758))return 'copier';
+      if(y>=(london?.61:.758) && y<(london?.71:.855))return 'journal';
+      if(y>=(london?.71:.855) && y<.936)return london&&y>.81?'entry':'calendar';
     }
     if(key==='more'){
-      if(y<.55 || (y<.64 && x>.82))return 'home';
+      if(y<.55 || (y<.64 && x>.82))return london?'switched':'home';
       if(y>.64 && y<.912)return [['guard','calendar'],['trade','positions'],['stats','settings']][Math.floor((y-.64)/.091)][Number(x>.5)];
     }
     if(key==='journal' && y>.33 && y<.57)return 'entry';
-    if(key==='layouts' && (y>.895 || y<.36))return 'home';
+    if(key==='layouts' && (y>.895 || y<.36))return london?'switched':'home';
     if(key==='calendar' && y<.10 && x>.62)return 'home';
     if(key==='guard'){
       if(y<.10 && x>.45)return 'home';
@@ -371,7 +447,7 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
     const key=destination(images[index].dataset.key,x,y);
     if(key){
       pulse(x,y);
-      show(images.findIndex(img=>img.dataset.key===key));
+      if(key!=='@')show(images.findIndex(img=>img.dataset.key===key));
     } else if(viewer.open) show(index+1);
     else enlarge(stack);
   };
