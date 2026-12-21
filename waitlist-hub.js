@@ -5,7 +5,7 @@ const REQUEST_LIMIT = 8000;
 export function confirmedCount(value, httpStatus) {
   if (!value || (value.ok !== true && httpStatus !== 409) ||
     !Number.isSafeInteger(value.joined) || !Number.isSafeInteger(value.capacity) ||
-    !Number.isSafeInteger(value.available) || value.capacity !== 20 || value.joined < 12 || typeof value.enrollmentOpen !== 'boolean' ||
+    !Number.isSafeInteger(value.available) || ![20, 25].includes(value.capacity) || value.joined < 12 || typeof value.enrollmentOpen !== 'boolean' ||
     value.available !== value.capacity - value.joined || value.available < 0 ||
     (value.available === 0 && value.enrollmentOpen) || (httpStatus === 409 && value.available !== 0)) return null;
   return { joined: value.joined, capacity: value.capacity, available: value.available, enrollmentOpen: value.enrollmentOpen };
@@ -129,8 +129,8 @@ export function mountWaitlist(doc = document, win = window) {
   const meter = section.querySelector('progress'), feedback = form.querySelector('[role=status]');
   const counts = doc.querySelectorAll('[data-wl-count]'), live = doc.querySelectorAll('[data-wl-live]');
   const ctl = createWaitlist({ api, render(view) {
-    const countText = view.count ? `${view.count.joined} of ${view.count.capacity} joined · ${view.count.available} places left` :
-      !api ? '12 of 20 joined · 8 places left · Preview' : view.state==='unavailable' ? 'Check back for open places' : 'Checking availability…';
+    const countText = view.count ? `${view.count.joined} of ${view.count.capacity} joined · ${view.count.available} ${view.count.available === 1 ? 'place' : 'places'} left` :
+      !api ? 'Preview only' : view.state==='unavailable' ? 'Check back for open places' : 'Checking availability…';
     counts.forEach(node => { if(node.textContent!==countText)node.textContent=countText; });
     live.forEach(node => { node.hidden = !view.live; });
     meter.hidden = !view.count;
