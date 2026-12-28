@@ -5,7 +5,7 @@ const REQUEST_LIMIT = 8000;
 export function confirmedCount(value, httpStatus) {
   if (!value || (value.ok !== true && httpStatus !== 409) ||
     !Number.isSafeInteger(value.joined) || !Number.isSafeInteger(value.capacity) ||
-    !Number.isSafeInteger(value.available) || ![20, 25].includes(value.capacity) || value.joined < 12 || typeof value.enrollmentOpen !== 'boolean' ||
+    !Number.isSafeInteger(value.available) || ![20, 25].includes(value.capacity) || value.joined < 0 || typeof value.enrollmentOpen !== 'boolean' ||
     value.available !== value.capacity - value.joined || value.available < 0 ||
     (value.available === 0 && value.enrollmentOpen) || (httpStatus === 409 && value.available !== 0)) return null;
   return { joined: value.joined, capacity: value.capacity, available: value.available, enrollmentOpen: value.enrollmentOpen };
