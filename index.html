@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Goldmine Sync — Your MetaTrader Workspace</title>
-  <meta name="description" content="Explore the Goldmine Sync Scanner, charts and Gold Miner Trade Copier. Account access is invite-only." />
+  <meta name="description" content="Explore the Goldmine Sync Scanner, charts and Gold Miner Trade Copier. Create a free account and start a manual journal without MT5." />
   <script>
     (() => {
       const hub = 'https://hub.goldminetrading.store';
       const website = 'c06b0723-9f92-4538-a28d-48a2bed323a1';
-      const events = new Set(['hub_view_waitlist', 'hub_open_scanner', 'hub_open_app']);
+      const events = new Set(['hub_open_signup', 'hub_open_scanner', 'hub_open_app']);
       window.goldmineHubAnalytics = (type, payload) => {
         if (type !== 'event' || location.origin !== hub || location.pathname !== '/' ||
             payload?.website !== website || payload.hostname !== 'hub.goldminetrading.store' ||
@@ -145,12 +145,11 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 @media(max-width:375px){.price article{padding:17px}.plan-title span{font-size:12px;padding:5px 6px}.waitlist-plans>div{font-size:13px}}
 </style>
 </head>
-<body>
-<a class="skip" href="#tour">Skip to product tour</a>
+<body><a class="skip" href="#tour">Skip to product tour</a>
 <div id="intro">
 <header class="container">
 <a class="wordmark" href="#intro" aria-label="Goldmine Sync home"><img src="assets/atlas-v2/brand.png" width="164" height="64" alt="Goldmine"><span>SYNC</span></a>
-<nav aria-label="Main"><a href="#stage">App tour</a><a href="#features">Features</a><a href="#gold-miner-copier">Copier</a><a href="#pricing">Pricing</a><a href="#waitlist">Waitlist</a></nav>
+<nav aria-label="Main"><a href="#stage">App tour</a><a href="#features">Features</a><a href="#gold-miner-copier">Copier</a><a href="#pricing">Pricing</a><a href="https://www.goldminetrading.store/?signup=private">Sign up</a></nav>
 <a href="https://www.goldminetrading.store/" class="link open" data-hub-analytics="hub_open_app">Open app <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </header>
 <main>
@@ -158,9 +157,9 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 <div class="introcopy">
 <p class="eyebrow"><span></span> Goldmine Sync for MT5</p>
 <h1>Your gold trades,<br><em>in clear view.</em></h1>
-<p class="lead">Switch between MT5 accounts, check your open trades and replay each fill on the gold chart.</p>
-<div class="ctas"><a class="link mint" href="https://www.goldminetrading.store/" data-hub-analytics="hub_open_scanner">Open free Scanner <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="#waitlist" data-hub-analytics="hub_view_waitlist">Join the waitlist <span aria-hidden="true">↓</span></a></div>
-<p class="small">Free with sign-in. No card or broker required.</p>
+<p class="lead">Record trades and notes for free. Connect MT5 to see open trades and switch between accounts.</p>
+<div class="ctas"><a class="link mint" href="https://www.goldminetrading.store/?signup=private">Create free account ↗</a><a href="#stage">Explore the app ↓</a></div>
+<p class="small">No card or broker needed for the journal. <span data-january>Broker trial through 31 January 2027, Vietnam time.</span></p>
 </div>
 <div class="picker" aria-label="Choose a screen">
 <div class="pickTitle"><span>Explore the app</span><span id="counter">01 / 18</span></div>
@@ -258,7 +257,7 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
       <li>Open position tracking</li>
       <li>Trade Guard on eligible accounts</li>
     </ul>
-    <a class="link" data-hub-analytics="hub_view_waitlist" href="#waitlist">View waitlist <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="link" data-hub-analytics="hub_open_signup" href="https://www.goldminetrading.store/?signup=private">Create free account <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </article>
   <article data-plan="pro" aria-labelledby="plan-pro">
     <div class="plan-title"><h3 id="plan-pro">Pro</h3><span>3 MT5 accounts</span></div>
@@ -266,10 +265,10 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
     <div class="intro-price"><b>$31.20</b> first month · 20% off</div>
     <ul role="list">
       <li>Everything in Basic</li>
-      <li>Trading Journal and statistics</li>
+      <li>Broker history and statistics</li>
       <li>Trade replay with entries and exits</li>
     </ul>
-    <a class="link" data-hub-analytics="hub_view_waitlist" href="#waitlist">View waitlist <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="link" data-hub-analytics="hub_open_signup" href="https://www.goldminetrading.store/?signup=private">Create free account <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </article>
   <article data-plan="elite" aria-labelledby="plan-elite">
     <div class="plan-title"><h3 id="plan-elite">Elite</h3><span>5 MT5 accounts</span></div>
@@ -280,7 +279,7 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
       <li>Manage up to five MT5 accounts</li>
       <li>VIP signal copying <small>Coming soon</small></li>
     </ul>
-    <a class="link" data-hub-analytics="hub_view_waitlist" href="#waitlist">View waitlist <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="link" data-hub-analytics="hub_open_signup" href="https://www.goldminetrading.store/?signup=private">Create free account <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </article>
 </div>
 <div class="plan-conditions">
@@ -288,42 +287,14 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
   <p><strong>Gold Miner Copier</strong> requires a separate subscription. Eligible paid members can start a 24-hour Copier trial in the app.</p>
 </div>
 <div class="free-scanner">
-  <div><h3>Free Scanner</h3><p>Scan markets and explore read-only charts for $0. No broker connection or trading.</p></div>
+  <div><h3>Free Journal &amp; Scanner</h3><p>Save notes and results, scan markets and explore read-only charts. No MT5 connection required.</p></div>
   <a href="https://www.goldminetrading.store/" data-hub-analytics="hub_open_scanner">Sign in to scan <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </div>
 <details id="coming"><summary>Upcoming features</summary><div class="pipeline"><div><strong>VIP signal copying</strong><p>Planned for Elite. Signal copying is currently unavailable.</p></div><div><strong>Bot library</strong><p>Compare broker results, drawdowns and how each strategy exits.</p></div></div></details>
 </div></section>
 <div class="join">
 <div class="container">
-<div class="gm-waitlist-banner" id="gm-waitlist-banner">
-  <div class="gm-waitlist-copy"><span class="gm-waitlist-label">Goldmine Sync · Early access</span><span class="gm-waitlist-line">Get notified when a pilot place becomes available.</span></div>
-  <div class="gm-waitlist-summary"><span class="gm-waitlist-live" data-wl-live hidden><i aria-hidden="true"></i> Live</span><span data-wl-count>Checking availability…</span><a href="#waitlist" class="gm-waitlist-link" data-hub-analytics="hub_view_waitlist">View waitlist <span aria-hidden="true">↓</span></a></div>
-</div>
-<section id="waitlist" class="gm-waitlist-section" data-wl-api="https://goldmine-beta-waitlist.steephatch32.chatgpt.site" aria-labelledby="gm-waitlist-title">
-  <span class="gm-waitlist-label">Private pilot</span>
-  <h2 id="gm-waitlist-title">Early access waitlist.</h2>
-  <p>Request an invitation with the email you’ll use to sign up. Choose a plan later.</p>
-  <div class="waitlist-plans">
-    <div><strong>Monthly plans · USD</strong><a href="#pricing">Compare plans <span aria-hidden="true">↑</span></a></div>
-    <dl>
-      <div><dt>Basic</dt><dd>$29</dd><dd>2 accounts</dd></div>
-      <div><dt>Pro</dt><dd>$39</dd><dd>3 accounts</dd></div>
-      <div><dt>Elite</dt><dd>$77</dd><dd>5 accounts</dd></div>
-    </dl>
-  </div>
-  <div class="gm-waitlist-summary"><span class="gm-waitlist-live" data-wl-live hidden><i aria-hidden="true"></i> Live</span><strong data-wl-count>Checking availability…</strong></div>
-  <progress id="gm-waitlist-meter" max="18" value="0" aria-label="Waitlist places filled" hidden></progress>
-  <form id="gm-waitlist-form" aria-describedby="gm-waitlist-note">
-    <label for="gm-waitlist-email">Email address</label>
-    <input id="gm-waitlist-email" name="email" type="email" maxlength="254" autocomplete="email" required disabled>
-    <div class="gm-waitlist-trap" aria-hidden="true"><label for="gm-waitlist-website">Leave this empty</label><input id="gm-waitlist-website" name="website" tabindex="-1" autocomplete="off"></div>
-    <button class="gm-waitlist-submit" type="submit" disabled>Join the waitlist</button>
-    <p id="gm-waitlist-note">We’ll use your email for waitlist updates. Joining doesn’t create a trading account, start a trial, take payment or guarantee access.</p>
-    <p class="gm-waitlist-feedback" role="status" aria-atomic="true"></p>
-  </form>
-  <noscript>Live availability requires JavaScript. Enrollment is paused on this page until it can be confirmed.</noscript>
-</section>
-<footer>
+<section id="start" style="padding-bottom:32px"><p class="eyebrow">GOLDMINE SYNC</p><h2>Start with a free journal.</h2><p style="margin:14px 0 22px;max-width:540px"><span data-january>Connect MT5 to try broker features through 31 January 2027, Vietnam time.</span> Your journal stays free.</p><a class="link mint" href="https://www.goldminetrading.store/?signup=private">Create free account ↗</a></section><footer>
 <a class="wordmark" href="#intro" aria-label="Back to top"><img width="164" height="64" src="assets/atlas-v2/brand.png" alt="Goldmine"><span>SYNC</span></a>
 <div><a data-hub-analytics="hub_open_app" href="https://www.goldminetrading.store/">Open app</a><a href="#stage">App tour</a><a href="#pricing">Pricing</a><a href="mailto:support@goldminetrading.store">Support</a><a href="https://hub.goldminetrading.store/terms.html">Terms &amp; Refund Policy</a></div>
 <p>© 2026 Goldmine Trading. Charts by <a href="https://www.tradingview.com/" rel="noopener">TradingView</a>. This page uses Umami for traffic and link-click counts.</p>
@@ -539,5 +510,5 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 
 if(location.hash==='#coming')document.getElementById('coming').open=true;
 </script>
-<script type="module" src="/waitlist-hub.js?v=18a"></script>
-</body></html>
+
+<script>if(Date.now()>=Date.parse('2027-02-01T00:00:00+07:00'))document.querySelectorAll('[data-january]').forEach(item=>item.remove())</script></body></html>
