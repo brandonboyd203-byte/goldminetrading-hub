@@ -143,6 +143,12 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 #waitlist .gm-waitlist-summary{margin-top:20px}
 @media(max-width:940px){.plan-conditions{grid-template-columns:1fr;gap:12px}.price article{padding:21px}.price .amount{margin-top:15px}.price ul{margin:16px 0 20px;padding-top:16px;gap:7px}}
 @media(max-width:375px){.price article{padding:17px}.plan-title span{font-size:12px;padding:5px 6px}.waitlist-plans>div{font-size:13px}}
+footer .channels{flex-wrap:nowrap;gap:10px}
+footer .channels a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 15px;font-weight:650;color:#eafff9;border:1px solid #97e9d747;background:#91f4cd09;border-radius:12px}
+footer .channels a:hover,footer .channels a:focus-visible{color:#fff;background:#97e9d71c;border-color:#98f2d7}
+footer .channels svg{color:#93f0cf;flex-shrink:0}
+footer .channels+div{flex-basis:100%}
+@media(max-width:600px){footer .channels{width:100%}footer .channels a{flex:1;padding:0 5px}footer .channels+div{gap:12px 20px}}
 </style>
 </head>
 <body><a class="skip" href="#tour">Skip to product tour</a>
@@ -296,11 +302,65 @@ h1{letter-spacing:-.051em}.risk{text-decoration:underline;text-underline-offset:
 <div class="container">
 <section id="start" style="padding-bottom:32px"><p class="eyebrow">GOLDMINE SYNC</p><h2>Start with a free journal.</h2><p style="margin:14px 0 22px;max-width:540px"><span data-january>Connect MT5 to try broker features through 31 January 2027.</span> Your journal stays free.</p><a class="link mint" href="https://www.goldminetrading.store/?signup=private">Create free account ↗</a></section><footer>
 <a class="wordmark" href="#intro" aria-label="Back to top"><img width="164" height="64" src="assets/atlas-v2/brand.png" alt="Goldmine"><span>SYNC</span></a>
+<div class="channels" role="group" aria-label="Follow Goldmine Sync">
+  <a href="https://www.instagram.com/goldminesync/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="Instagram @goldminesync (opens in a new tab)">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.35" cy="6.8" r="1.15" style="fill:currentColor;stroke:none"/></svg>Instagram</a>
+  <a href="https://www.tiktok.com/@goldmine.sync" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="TikTok @goldmine.sync (opens in a new tab)">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M13 2h3.4c.23 2.82 1.91 4.72 5.05 5.07v3.49a9.06 9.06 0 0 1-5.04-1.65v7.06a6.77 6.77 0 1 1-6.78-6.78c.36 0 .73.03 1.07.09v3.59a3.27 3.27 0 1 0 2.3 3.1Z"/></svg>TikTok</a>
+</div>
 <div><a data-hub-analytics="hub_open_app" href="https://www.goldminetrading.store/">Open app</a><a href="#stage">App tour</a><a href="#pricing">Pricing</a><a href="mailto:support@goldminetrading.store">Support</a><a href="https://hub.goldminetrading.store/terms.html">Terms &amp; Refund Policy</a></div>
 <p>© 2026 Goldmine Trading. Charts by <a href="https://www.tradingview.com/" rel="noopener">TradingView</a>. This page uses Umami for traffic and link-click counts.</p>
 </footer>
 </div></div>
 <dialog id="large" aria-label="App screen viewer"><button aria-label="Close viewer" id="close">×</button><div id="bigStage"></div></dialog>
+<script>
+// Public campaign labels only. Signup owns opt-in. Never copy a raw query, fragment or click ID.
+(function setSignupLinks(){
+  const signup = 'https://www.goldminetrading.store/?signup=private';
+  const links = document.querySelectorAll('a[href="' + signup + '"]');
+  if (!links.length) return;
+  function taggedURL() {
+    try {
+      if (location.origin !== 'https://hub.goldminetrading.store' ||
+          !['/', '/index.html'].includes(location.pathname) || window.top !== window ||
+          navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return signup;
+      const now = Date.now();
+      if (now < 1798736400000 || now >= 1801414800000) return signup;
+      const query = new URLSearchParams(location.search);
+      const fields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+      if (fields.some(key => query.getAll(key).length !== 1)) return signup;
+      const [source, medium, campaign, content] = fields.map(key => query.get(key));
+      if (source !== 'instagram' && source !== 'tiktok') return signup;
+      const paid = medium === 'paid_social';
+      if (campaign === 'world_jan27') {
+        if (!paid || content !== 'two_accounts') return signup;
+      } else if (campaign === 'journal_jan27') {
+        if (paid) {
+          if (!['notes_original', 'guard_original', 'bell_original', 'trial_original'].includes(content) &&
+              !(source === 'instagram' && content === 'journal_afterhours')) return signup;
+        } else if (medium !== 'organic_social' ||
+            !['notes_original', 'guard_original', 'bell_original', 'notes_snowflake', 'guard_snowflake',
+              'bell_snowflake', 'trial_snowflake', 'server_snowflake', 'replay_snowflake'].includes(content)) return signup;
+      } else return signup;
+      const target = new URL(signup);
+      for (const key of fields) target.searchParams.set(key, query.get(key));
+      return target.href;
+    } catch { return signup; }
+  }
+  function refresh() {
+    const url = taggedURL();
+    for (const link of links) {
+      if (link.href !== url) {
+        link.referrerPolicy = 'no-referrer';
+        link.href = url;
+      }
+    }
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('popstate', refresh);
+})();
+</script>
 <script>(() => {
   const el=id=>document.getElementById(id);
   const stage=el('stage'), stack=el('screen-stack'), viewer=el('large'), toggle=el('rotation');
